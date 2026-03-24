@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 Sistemas | CEEP Elite</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Inter:wght@400;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-body: #020617;
+            --card-bg: rgba(15, 23, 42, 0.7);
+            --primary: #818cf8;
+            --secondary: #22d3ee;
+            --text-main: #f1f5f9;
+            --accent: #34d399;
+            --font-tech: 'Space Grotesk', sans-serif;
+            --glitch-color: rgba(255, 0, 0, 0.8);
+            --noise-opacity: 0.05;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: default;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        /* Fundo Animado de Grade com Ruídos */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(var(--primary) 1px, transparent 1px),
+                linear-gradient(90deg, var(--primary) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: var(--noise-opacity);
+            pointer-events: none;
+            z-index: -1;
+            animation: noise 0.2s infinite;
+        }
+
+        @keyframes noise {
+            0% {
+                opacity: 0.05;
+            }
+            50% {
+                opacity: 0.08;
+            }
+            100% {
+                opacity: 0.05;
+            }
+        }
+
+        /* Navbar Futurista */
+        nav {
+            position: fixed;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1000px;
+            padding: 12px 25px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px) saturate(180%);
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo { 
+            font-family: var(--font-tech);
+            font-weight: 700; 
+            font-size: 1.4rem; 
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        #theme-toggle {
+            cursor: pointer;
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        #theme-toggle:hover { transform: rotate(15deg) scale(1.1); }
+
+        /* Hero Section com Parallax */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.1) 0%, transparent 50%);
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: var(--font-tech);
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            font-weight: 800;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: revealText 1s forwards cubic-bezier(0.2, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            animation: fadeIn 1.5s forwards 0.5s;
+            opacity: 0;
+            position: relative;
+        }
+
+        /* Efeitos de Glitch nas Textos */
+        .hero h1::before,
+        .hero h1::after {
+            content: attr(data-glitch);
+            position: absolute;
+            top: 0; left: 0;
+            color: var(--glitch-color);
+            z-index: -1;
+            animation: glitch 1s infinite linear alternate-reverse;
+        }
+
+        .hero h1::after {
+            left: 2px;
+            text-shadow: -2px 0 var(--glitch-color);
+            animation-delay: 0.1s;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(2px, 0); }
+            50% { transform: translate(-2px, 0); }
+            100% { transform: translate(2px, 0); }
+        }
+
+        /* Botão Interativo */
+        .btn-show {
+            margin-top: 40px;
+            padding: 18px 45px;
+            border-radius: 15px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+            animation: glitch 1s infinite linear alternate-reverse;
+        }
+
+        .btn-show::after {
+            content: "";
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: 0.5s;
+        }
+
+        .btn-show:hover::after { left: 100%; }
+        .btn-show:hover { transform: scale(1.05); }
+
+        /* Grid de Cards com Efeito de Revelação */
+        .grid-container {
+            max-width: 1200px;
+            margin: -50px auto 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: glitch 2s infinite linear alternate-reverse;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            background: rgba(255,255,255,0.9);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+
+        [data-theme="dark"] .card:hover { background: rgba(30, 41, 59, 0.9); }
+
+        .card h3 { 
+            font-family: var(--font-tech);
+            color: var(--primary); 
+            margin-bottom: 15px; 
+            font-size: 1.5rem;
+        }
+
+        /* Foto com Moldura Tecnológica */
+        .img-box {
+            position: relative;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 40px;
+            padding: 10px;
+            background: linear-gradient(45deg, var(--primary), 
